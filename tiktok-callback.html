@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reel Publisher – TikTok sign-in</title>
+<meta name="robots" content="noindex">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#222}code{word-break:break-all;background:#f2f2f2;padding:2px 4px}</style></head>
+<body>
+<h1>TikTok sign-in</h1>
+<p id="msg">Reading the answer from TikTok…</p>
+<p><code id="out"></code></p>
+<p><a href="./">Home</a> · <a href="privacy.html">Privacy policy</a></p>
+<script>
+// Shows the full return URL so the owner can paste it into the local tool.
+// Nothing is sent anywhere; this page has no analytics.
+const q = new URLSearchParams(location.search);
+const msg = document.getElementById('msg'), out = document.getElementById('out');
+if (q.get('error')) { msg.textContent = 'TikTok returned an error: ' + q.get('error') + ' ' + (q.get('error_description') || ''); }
+else if (q.get('code')) { msg.textContent = 'Signed in. Copy this whole address and paste it into the Reel Publisher terminal:'; out.textContent = location.href; }
+else { msg.textContent = 'This page receives the TikTok sign-in answer for Reel Publisher.'; }
+</script>
+</body></html>
